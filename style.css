@@ -16,3 +16,20 @@ code{background:var(--card);padding:2px 6px;border-radius:4px}
 table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid #2c3a47;padding:8px;text-align:left;vertical-align:top}
 footer{color:var(--muted);font-size:.85rem;padding-top:40px;padding-bottom:40px;border-top:1px solid #2c3a47;margin-top:60px}
+h3{margin:0 0 8px}
+.flow{display:flex;flex-direction:column;gap:18px}
+.flowstep{background:var(--card);border-radius:10px;padding:20px;border-left:4px solid var(--accent)}
+.num{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:28px;margin-right:8px;font-size:.95rem}
+.mock{border-radius:8px;margin-top:14px;font-size:.92rem;overflow:hidden}
+.discord{background:#313338;padding:12px 14px}
+.msg{padding:6px 0}
+.who{display:block;font-weight:600;color:#fff}
+.tag{background:#5865f2;color:#fff;font-size:.65rem;padding:1px 4px;border-radius:3px;vertical-align:middle}
+.eph{display:block;color:#949ba4;font-size:.75rem;font-style:italic}
+.btn{display:inline-block;background:#4e5058;color:#fff;padding:5px 14px;border-radius:4px;margin-top:8px}
+.role{background:#3b3d44;border-radius:4px;padding:2px 8px;color:#f1c40f}
+.browser{background:#fff;color:#111}
+.browser .bar{background:#e8eaed;padding:6px 10px;font-family:monospace;font-size:.8rem;word-break:break-all}
+.browser .page{padding:18px;text-align:center}
+.field{display:block;border:1px solid #ccc;border-radius:4px;max-width:240px;margin:8px auto;padding:6px;color:#888;text-align:left}
+.browser .btn{background:#d13639}

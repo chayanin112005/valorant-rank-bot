@@ -1,17 +1,90 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valorant Rank Role Bot</title><meta name="description" content="A Discord bot that gives server members a VALORANT rank role after they verify their Riot account with Riot Sign On."><link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="index.html">Valorant Rank Role Bot</a><nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
 <main>
-<h1>Verified VALORANT rank roles for your Discord community</h1>
-<p class="lead">Valorant Rank Role Bot lets members of a Discord server prove they own their Riot account by signing in with <b>Riot Sign On (RSO)</b>, then gives them a role that matches their VALORANT competitive rank. Roles stay up to date automatically.</p>
+<h1>Verified VALORANT rank roles for our friends' Discord server</h1>
+<p class="lead">Valorant Rank Role Bot is a small private Discord bot for one Discord server shared by a group of friends. Each friend proves they own their Riot account by signing in with <b>Riot Sign On (RSO)</b>, and the bot gives them a role that matches their VALORANT competitive rank. Roles stay up to date automatically.</p>
 
 <div class="steps">
-<div class="card"><b>1. /verify</b><br>The member types <code>/verify</code> in Discord and gets a private "Sign in with Riot" button.</div>
-<div class="card"><b>2. Sign in with Riot</b><br>They log in on Riot's own page (auth.riotgames.com). The bot never sees or asks for a password.</div>
-<div class="card"><b>3. Get a rank role</b><br>The bot reads their rank from their latest competitive match and assigns the matching role, from Iron to Radiant.</div>
+<div class="card"><b>1. /verify</b><br>Type <code>/verify</code> in our Discord server and get a private "Sign in with Riot" button.</div>
+<div class="card"><b>2. Sign in with Riot</b><br>Log in on Riot's own page (auth.riotgames.com). The bot never sees or asks for a password.</div>
+<div class="card"><b>3. Get a rank role</b><br>The bot reads your rank from your latest competitive match and gives you the matching role.</div>
 </div>
 
 <h2>Why it exists</h2>
-<p>Community servers often use rank roles for team-building, scrims and in-house tournaments. Self-reported ranks are easy to fake, and asking players for their passwords is unsafe and against Riot's rules. This bot uses Riot's official login so only the real account owner can link an account, with the player's explicit consent.</p>
+<p>This bot is only used in one private Discord server for a group of friends who play VALORANT together. It is not public, it is not listed on any bot directory, and it is not offered to other servers.</p>
+<p>We use rank roles to see each other's rank at a glance and to make fair, balanced teams for our custom games. Typing your rank by hand is easy to get wrong or forget to update, and asking friends for their Riot password would be unsafe and against Riot's rules. Using Riot Sign On means each friend links only their own account, by choice, and the role updates by itself.</p>
+
+<h2>How it works</h2>
+<p>Below is the full flow a friend goes through, step by step, as it appears in Discord and in the browser. The boxes below are illustrations; the bot's real Discord messages are in Thai and are shown here in English.</p>
+
+<div class="flow">
+
+<div class="flowstep">
+<h3><span class="num">1</span> Run <code>/verify</code> in Discord</h3>
+<p>In our Discord server, the friend types the slash command <code>/verify</code>. The bot replies with a message that <b>only that person can see</b> (an ephemeral message). It contains a <b>Sign in with Riot</b> button. The button contains a random one-time code tied to that Discord user. It works only once and expires after 10 minutes.</p>
+<div class="mock discord">
+<div class="msg user"><span class="who">Friend</span><code>/verify</code></div>
+<div class="msg bot"><span class="who">Valorant Rank Role Bot <span class="tag">APP</span></span>
+<span class="eph">Only you can see this</span>
+Click the button below to sign in on Riot's own website 🔒<br>
+The bot <b>will never see your password</b> and will never ask for it in Discord.<br>The link is valid for 10 minutes.
+<div><span class="btn">Sign in with Riot ↗</span></div></div>
+</div>
+</div>
+
+<div class="flowstep">
+<h3><span class="num">2</span> Sign in on Riot's official login page</h3>
+<p>The button opens the bot's web server, which immediately redirects the browser to Riot's official login page at <code>auth.riotgames.com</code>, using our RSO client ID with the <code>openid</code> scope. The friend signs in with their Riot account there, on Riot's site. Their username and password go only to Riot. The bot never receives them.</p>
+<div class="mock browser">
+<div class="bar">🔒 https://auth.riotgames.com/authorize?client_id=…&amp;scope=openid</div>
+<div class="page"><b>RIOT GAMES</b><br>Sign in<br><span class="field">Username</span><span class="field">Password</span><span class="btn">→</span><br><small>Illustration of Riot's login page. The bot cannot see what is typed here.</small></div>
+</div>
+</div>
+
+<div class="flowstep">
+<h3><span class="num">3</span> Riot sends the friend back to the bot</h3>
+<p>After a successful login, Riot redirects the browser to the bot's callback page (<code>/oauth</code>) with a one-time authorization code. The bot's server then:</p>
+<ol>
+<li>Checks the one-time code from step 1, so it knows which Discord user started the sign-in. Expired or reused links are rejected.</li>
+<li>Exchanges the authorization code with Riot for an access token, server to server.</li>
+<li>Calls <code>/riot/account/v1/accounts/me</code> with that token to learn which Riot account signed in (PUUID and Riot ID). The token is then discarded and never stored.</li>
+<li>Checks that this Riot account is not already linked to a different Discord user.</li>
+</ol>
+<p>If the friend cancels the login, nothing is saved.</p>
+</div>
+
+<div class="flowstep">
+<h3><span class="num">4</span> The bot looks up the rank</h3>
+<p>Using our API key, the bot asks <b>ACCOUNT-V1</b> for the player's active VALORANT shard, then asks <b>VAL-MATCH-V1</b> for the player's match list and opens their most recent competitive match to read their <code>competitiveTier</code>. If the player has no recent competitive match, they are shown as Unrated.</p>
+</div>
+
+<div class="flowstep">
+<h3><span class="num">5</span> Success page and role in Discord</h3>
+<p>The browser shows a confirmation page, and the friend's rank role is set in our Discord server right away (for example Gold). Any old rank role is removed so each person has only one.</p>
+<div class="mock browser">
+<div class="bar">https://(bot server)/oauth</div>
+<div class="page"><b>Verified ✅</b><br>Linked account Player#TAG. Rank: Gold 2<br>You can go back to Discord now.</div>
+</div>
+<div class="mock discord">
+<div class="msg bot"><span class="who">Friend</span>Roles: <span class="role">Gold</span></div>
+</div>
+</div>
+
+<div class="flowstep">
+<h3><span class="num">6</span> Roles stay up to date</h3>
+<p>Every few hours the bot checks each linked friend's latest competitive match again and changes their role if their rank changed. Requests are spaced out to stay well within Riot's rate limits. A friend can also type <code>/rank</code> to refresh their role immediately.</p>
+</div>
+
+<div class="flowstep">
+<h3><span class="num">7</span> Unlink at any time</h3>
+<p>Typing <code>/unlink</code> removes the rank role and deletes everything the bot stored about that person straight away.</p>
+<div class="mock discord">
+<div class="msg user"><span class="who">Friend</span><code>/unlink</code></div>
+<div class="msg bot"><span class="who">Valorant Rank Role Bot <span class="tag">APP</span></span><span class="eph">Only you can see this</span>Your Riot account is unlinked and your rank role was removed.</div>
+</div>
+</div>
+
+</div>
 
 <h2>Commands</h2>
 <table>
@@ -20,7 +93,6 @@
 <tr><td><code>/rank</code></td><td>Refresh your rank role right now.</td></tr>
 <tr><td><code>/unlink</code></td><td>Unlink your Riot account, remove your rank role and delete your stored data.</td></tr>
 </table>
-<p>Linked members' roles are also refreshed automatically every few hours.</p>
 
 <h2>Riot data used</h2>
 <ul>
@@ -28,7 +100,7 @@
 <li><b>ACCOUNT-V1</b> to get the player's Riot ID and active VALORANT shard.</li>
 <li><b>VAL-MATCH-V1</b> to read the player's competitive tier from their most recent competitive match.</li>
 </ul>
-<p>Only players who sign in themselves are looked up. The bot does not look up other players, show match history or publish leaderboards.</p>
+<p>Only friends who sign in themselves are looked up. The bot does not look up other players, show match history, publish leaderboards or share any data outside our Discord server. What we store is listed in our <a href="privacy.html">Privacy Policy</a>.</p>
 <p>Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
 </main>
 <footer><p>Contact: <a href="https://github.com/chayanin112005/valorant-rank-bot/issues">open an issue on GitHub</a></p><p>Valorant Rank Role Bot isn&#39;t endorsed by Riot Games and doesn&#39;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, VALORANT, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></footer></body></html>
