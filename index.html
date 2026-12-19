@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valorant Rank Role Bot</title><meta name="description" content="A Discord bot that gives server members a VALORANT rank role after they verify their Riot account with Riot Sign On."><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="index.html">Valorant Rank Role Bot</a><nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main>
+<h1>Verified VALORANT rank roles for your Discord community</h1>
+<p class="lead">Valorant Rank Role Bot lets members of a Discord server prove they own their Riot account by signing in with <b>Riot Sign On (RSO)</b>, then gives them a role that matches their VALORANT competitive rank. Roles stay up to date automatically.</p>
+
+<div class="steps">
+<div class="card"><b>1. /verify</b><br>The member types <code>/verify</code> in Discord and gets a private "Sign in with Riot" button.</div>
+<div class="card"><b>2. Sign in with Riot</b><br>They log in on Riot's own page (auth.riotgames.com). The bot never sees or asks for a password.</div>
+<div class="card"><b>3. Get a rank role</b><br>The bot reads their rank from their latest competitive match and assigns the matching role, from Iron to Radiant.</div>
+</div>
+
+<h2>Why it exists</h2>
+<p>Community servers often use rank roles for team-building, scrims and in-house tournaments. Self-reported ranks are easy to fake, and asking players for their passwords is unsafe and against Riot's rules. This bot uses Riot's official login so only the real account owner can link an account, with the player's explicit consent.</p>
+
+<h2>Commands</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>/verify</code></td><td>Link your Riot account through Riot Sign On and receive your rank role.</td></tr>
+<tr><td><code>/rank</code></td><td>Refresh your rank role right now.</td></tr>
+<tr><td><code>/unlink</code></td><td>Unlink your Riot account, remove your rank role and delete your stored data.</td></tr>
+</table>
+<p>Linked members' roles are also refreshed automatically every few hours.</p>
+
+<h2>Riot data used</h2>
+<ul>
+<li><b>Riot Sign On</b> to confirm account ownership.</li>
+<li><b>ACCOUNT-V1</b> to get the player's Riot ID and active VALORANT shard.</li>
+<li><b>VAL-MATCH-V1</b> to read the player's competitive tier from their most recent competitive match.</li>
+</ul>
+<p>Only players who sign in themselves are looked up. The bot does not look up other players, show match history or publish leaderboards.</p>
+<p>Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+</main>
+<footer><p>Contact: <a href="https://github.com/chayanin112005/valorant-rank-bot/issues">open an issue on GitHub</a></p><p>Valorant Rank Role Bot isn&#39;t endorsed by Riot Games and doesn&#39;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, VALORANT, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></footer></body></html>
